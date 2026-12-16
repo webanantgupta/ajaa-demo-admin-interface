@@ -236,7 +236,7 @@ export function FieldEditor({ field: f, value, onChange, path, errors }: { field
 
 function Section({ title, hint, error, boxed, children }: { title: string; hint?: string; error?: string; boxed?: boolean; children: ReactNode }) {
   return (
-    <fieldset className={cn('flex flex-col gap-3', boxed && 'rounded-xl border bg-surface-muted/30 p-4')}>
+    <fieldset className={cn('flex min-w-0 flex-col gap-3', boxed && 'rounded-xl border bg-surface-muted/30 p-4')}>
       <legend className="text-sm font-semibold text-primary">{title}</legend>
       {/* A legend without a border sits in the first line of the fieldset: pull the hint up only inside a box. */}
       {hint && <p className={cn('text-xs text-muted', boxed ? '-mt-2' : 'mt-3.5')}>{hint}</p>}

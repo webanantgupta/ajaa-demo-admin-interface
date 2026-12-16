@@ -80,7 +80,7 @@ export function PagesTable({ rows, exits }: { rows: PageRow[]; exits?: boolean }
   const sticky = useStickyColumn();
   if (rows.length === 0) return <p className="text-sm text-muted">No visits yet.</p>;
   return (
-    <div className="overflow-x-auto" onScroll={sticky.onScroll}>
+    <div className="relative overflow-x-auto" onScroll={sticky.onScroll}>
       <table className="w-full min-w-[480px] text-sm">
         <thead className="text-left text-xs text-muted">
           <tr>

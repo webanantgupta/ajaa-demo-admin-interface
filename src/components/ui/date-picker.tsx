@@ -86,7 +86,7 @@ export function DatePicker({
         )}
         {...aria}
       >
-        <span className={cn(!value && 'text-muted/80')}>{value ? display(value) : placeholder}</span>
+        <span className={cn(!value && 'text-muted')}>{value ? display(value) : placeholder}</span>
         <CalendarDays className="size-4 text-muted" aria-hidden />
       </button>
       {value && !disabled && (

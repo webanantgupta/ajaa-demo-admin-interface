@@ -96,7 +96,17 @@ export const MANUAL: ManualSection[] = [
     path: '/content/home_page',
     sitePath: '/',
     steps: ['Open the page and change the text.', 'Press Save draft. The website does not change yet.', 'Press Preview to check it, then Publish.'],
-    tips: ['{company}, {short}, {tagline} and {phone} are replaced with the values from Site settings.', 'History, inside every page, brings back an older version.'],
+    tips: ['{company}, {short}, {tagline}, {phone}, {email} and {address} are replaced with the values from Site settings.', 'History, inside every page, brings back an older version.'],
+  },
+  {
+    id: 'legal',
+    group: 'Website',
+    title: 'Privacy Policy and Terms & Conditions',
+    summary: 'Both pages are made of sections. You can add, edit, reorder and delete them; the website numbers them. The links are at the bottom of every page.',
+    path: '/content/privacy_page',
+    sitePath: '/privacy-policy',
+    steps: ['Open Privacy Policy or Terms & Conditions under Pages.', 'Change a section, press Add section for a new one, or use the bin to delete one.', 'Change the Last updated date.', 'Press Save draft, check the Preview, then Publish.'],
+    tips: ['Link text in the footer: leave it empty to hide the link.', 'Ask a lawyer to check important changes before you publish them.'],
   },
   {
     id: 'settings',
