@@ -114,7 +114,7 @@ export function ConfirmDialog({
           <Button
             disabled={pending}
             onClick={onConfirm}
-            className={danger ? 'bg-danger text-white hover:bg-danger/90' : undefined}
+            className={danger ? 'bg-danger text-white dark:text-[#080909] hover:bg-danger/90' : undefined}
           >
             {pending && <Loader2 className="size-4 animate-spin" aria-hidden />}
             {confirmLabel}

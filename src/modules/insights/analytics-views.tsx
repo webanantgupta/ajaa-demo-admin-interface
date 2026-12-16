@@ -64,7 +64,7 @@ function ReportTable({ head, rows, minWidth = 640 }: { head: { label: string; ri
   const sticky = useStickyColumn();
   if (rows.length === 0) return <p className="text-sm text-muted">No visits in this period yet.</p>;
   return (
-    <div className="overflow-x-auto" onScroll={sticky.onScroll}>
+    <div className="relative overflow-x-auto" onScroll={sticky.onScroll}>
       <table className="w-full text-sm" style={{ minWidth }}>
         <thead className="text-left text-xs text-muted">
           <tr>

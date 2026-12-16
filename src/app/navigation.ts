@@ -79,6 +79,8 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/content/services_page', group: 'Pages', label: 'Services', icon: Briefcase, permission: 'content.read' },
   { to: '/content/about_page', group: 'Pages', label: 'About', icon: Info, permission: 'content.read' },
   { to: '/content/contact_page', group: 'Pages', label: 'Contact', icon: Phone, permission: 'content.read' },
+  { to: '/content/privacy_page', group: 'Pages', label: 'Privacy Policy', icon: ShieldCheck, permission: 'content.read' },
+  { to: '/content/terms_page', group: 'Pages', label: 'Terms & Conditions', icon: ScrollText, permission: 'content.read' },
   { to: '/content/not_found_page', group: 'Pages', label: '404 page', icon: FileQuestion, permission: 'content.read' },
   { to: '/content/service', group: 'Company', label: 'Services', icon: Wrench, permission: 'content.read' },
   { to: '/content/strengths', group: 'Company', label: 'Why us & process', icon: Award, permission: 'content.read' },

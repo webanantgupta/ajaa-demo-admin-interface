@@ -165,7 +165,7 @@ export function RolesPage() {
       </div>
 
       <Card>
-        <CardContent className="overflow-x-auto p-0" onScroll={sticky.onScroll}>
+        <CardContent className="relative overflow-x-auto p-0" onScroll={sticky.onScroll}>
           <table className="w-full min-w-[760px] text-sm">
             <thead className="sticky top-0 bg-surface">
               <tr className="border-b">

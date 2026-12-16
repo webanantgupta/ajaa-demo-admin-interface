@@ -280,7 +280,7 @@ export function DataTable<T>({
 
       {/* Table */}
       <div
-        className="overflow-x-auto"
+        className="relative overflow-x-auto"
         aria-busy={loading || undefined}
         onScroll={stickyFirstColumn ? sticky.onScroll : undefined}
       >

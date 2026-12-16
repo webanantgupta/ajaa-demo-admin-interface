@@ -316,7 +316,7 @@ export function AppShell() {
                                 <Icon className={cn('size-4.5 shrink-0 transition-colors', !isActive && 'text-muted group-hover/nav:text-primary')} aria-hidden />
                                 <span className={cn('truncate', collapsed && 'md:sr-only')}>{label}</span>
                                 {to === '/callbacks' && waiting > 0 && (
-                                  <span aria-label={`${waiting} waiting`} className={cn('ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-[11px] font-bold text-white tabular-nums', collapsed && 'md:absolute md:top-0.5 md:right-1')}>
+                                  <span aria-label={`${waiting} waiting`} className={cn('ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-[11px] font-bold text-white dark:text-[#080909] tabular-nums', collapsed && 'md:absolute md:top-0.5 md:right-1')}>
                                     {waiting}
                                   </span>
                                 )}

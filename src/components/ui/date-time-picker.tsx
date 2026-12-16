@@ -70,7 +70,7 @@ export function TimePicker({
           'flex h-10 items-center justify-between pr-3 text-left read-only:bg-surface read-only:text-foreground disabled:bg-surface-muted disabled:text-muted',
         )}
       >
-        <span className={cn('tabular-nums', !value && 'text-muted/80')}>{value || placeholder}</span>
+        <span className={cn('tabular-nums', !value && 'text-muted')}>{value || placeholder}</span>
         <Clock className="size-4 text-muted" aria-hidden />
       </button>
       <AnchoredPopover
