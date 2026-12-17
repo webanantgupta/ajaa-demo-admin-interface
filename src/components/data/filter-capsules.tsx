@@ -42,7 +42,7 @@ export function FilterCapsules({
     );
   }
   return (
-    <div role="group" aria-label={label} className={cn('flex flex-wrap gap-2', className)}>
+    <div role="group" aria-label={label} className={cn('flex flex-wrap gap-2 max-sm:-m-1 max-sm:min-w-0 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none]', className)}>
       {items.map((item) => {
         const pressed = item.key === active;
         return (
@@ -52,7 +52,7 @@ export function FilterCapsules({
             aria-pressed={pressed}
             onClick={() => onSelect(pressed || item.key === 'all' ? 'all' : item.key)}
             className={cn(
-              'inline-flex h-9 items-center gap-2 rounded-full border bg-surface pl-4 text-sm font-semibold transition-colors',
+              'inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border bg-surface pl-4 text-sm font-semibold transition-colors',
               'count' in item ? 'pr-1.5' : 'pr-4',
               pressed
                 ? 'border-primary bg-primary/10 text-primary'

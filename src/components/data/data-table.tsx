@@ -251,7 +251,7 @@ export function DataTable<T>({
               onChange={(e) => setSize(Number(e.target.value))}
               disabled={paging && !paging.onPageSizeChange}
             >
-              {PAGE_SIZES.map((s) => (
+              {[...new Set([...PAGE_SIZES, pageSize])].sort((a, b) => a - b).map((s) => (
                 <option key={s} value={s}>
                   {s}
                 </option>
@@ -280,14 +280,14 @@ export function DataTable<T>({
 
       {/* Table */}
       <div
-        className="relative overflow-x-auto"
+        className="@container relative overflow-x-auto"
         aria-busy={loading || undefined}
         onScroll={stickyFirstColumn ? sticky.onScroll : undefined}
       >
-        <table className="w-full text-sm" style={{ minWidth }}>
+        <table className="w-full text-sm max-sm:[&_td]:px-3 max-sm:[&_th]:px-3" style={{ minWidth }}>
           <thead className="bg-surface-muted text-left text-xs font-semibold text-muted">
             <tr>
-              {showRowNumber && <th ref={noHeadRef} className={cn('w-14 min-w-14 px-4 py-3', stickyNo(true))}>S.No</th>}
+              {showRowNumber && <th ref={noHeadRef} className={cn('w-14 min-w-14 px-4 py-3 max-sm:hidden', stickyNo(true))}>S.No</th>}
               {shownColumns.map((c, ci) => {
                 const active = sort?.id === c.id;
                 const sortable = Boolean(c.sortValue) && !paging;
@@ -348,7 +348,7 @@ export function DataTable<T>({
                       key={j}
                       className={cn(
                         'px-4 py-3.5',
-                        showRowNumber && j === 0 && stickyNo(false),
+                        showRowNumber && j === 0 && cn('max-sm:hidden', stickyNo(false)),
                         j === (showRowNumber ? 1 : 0) && stickyFirst(false),
                       )}
                       style={j === (showRowNumber ? 1 : 0) ? firstLeft : undefined}
@@ -364,7 +364,7 @@ export function DataTable<T>({
               visible.map((row, i) => (
                 <tr key={rowKey(row)} className="group hover:bg-surface-muted/60">
                   {showRowNumber && (
-                    <td className={cn('px-4 py-3 text-muted tabular-nums', stickyNo(false))}>{firstIndex + i + 1}</td>
+                    <td className={cn('px-4 py-3 text-muted tabular-nums max-sm:hidden', stickyNo(false))}>{firstIndex + i + 1}</td>
                   )}
                   {shownColumns.map((c, ci) => (
                     <td
@@ -385,7 +385,9 @@ export function DataTable<T>({
               ))}
             {!loading && rows.length === 0 && (
               <tr>
-                <td colSpan={colCount} className="px-4 py-14 text-center">
+                <td colSpan={colCount} className="py-14 text-center max-sm:!px-0">
+                  {/* Stays in view when the empty table is wider than the screen. */}
+                  <div className="sticky left-0 w-[100cqw] px-4">
                   <Inbox className="mx-auto mb-2 size-8 text-muted/60" aria-hidden />
                   <p className="font-medium">{emptyMessage ?? `No ${entriesLabel} found`}</p>
                   {(search?.value || filters.some((f) => f.selected.length > 0)) && (
@@ -393,6 +395,7 @@ export function DataTable<T>({
                       Try a different search or clear the filters.
                     </p>
                   )}
+                </div>
                 </td>
               </tr>
             )}

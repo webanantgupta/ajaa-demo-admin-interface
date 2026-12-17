@@ -55,7 +55,7 @@ function ShellSkeleton() {
         <Skeleton className="h-9 w-36" />
       </div>
       <div className="flex flex-1">
-        <div className="hidden w-64 flex-col gap-2 border-r bg-surface p-3 md:flex">
+        <div className="hidden w-64 flex-col gap-2 border-r bg-surface p-3 lg:flex">
           {Array.from({ length: 9 }, (_, i) => (
             <Skeleton key={i} className="h-9 w-full" />
           ))}

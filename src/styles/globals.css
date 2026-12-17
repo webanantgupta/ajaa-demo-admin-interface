@@ -110,6 +110,17 @@
     font-size: 90%;
     scrollbar-gutter: stable;
   }
+  /* Large and extra-wide screens: the same UI, scaled up so text stays readable. */
+  @media (min-width: 1800px) {
+    html {
+      font-size: 100%;
+    }
+  }
+  @media (min-width: 2400px) {
+    html {
+      font-size: 115%;
+    }
+  }
   body {
     background: var(--color-background);
     color: var(--color-foreground);

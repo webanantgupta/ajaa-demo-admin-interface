@@ -128,13 +128,13 @@ export function AppShell() {
       <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b bg-surface pr-4 md:pr-6">
         <div
           className={cn(
-            'flex h-full shrink-0 items-center gap-3 pl-4 transition-[width] md:border-r md:pl-5',
-            collapsed ? 'md:w-18' : 'md:w-64',
+            'flex h-full shrink-0 items-center gap-3 pl-4 transition-[width] lg:border-r lg:pl-5',
+            collapsed ? 'lg:w-18' : 'lg:w-64',
           )}
         >
           <button
             type="button"
-            className={cn(iconBtn, 'md:hidden')}
+            className={cn(iconBtn, 'lg:hidden')}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="app-sidebar"
@@ -144,7 +144,7 @@ export function AppShell() {
           </button>
           <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label={`${BRAND.name} ${BRAND.product}, go to start page`}>
             <BrandMark className="size-10" />
-            <span className={cn('hidden leading-tight sm:block', collapsed && 'md:hidden')}>
+            <span className={cn('hidden leading-tight sm:block', collapsed && 'lg:hidden')}>
               <span className="block text-sm font-bold tracking-tight text-primary">{BRAND.name}</span>
               <span className="block text-xs text-muted">{BRAND.product}</span>
             </span>
@@ -270,7 +270,7 @@ export function AppShell() {
       </header>
 
       <div className="flex flex-1">
-        {mobileOpen && <div aria-hidden className="fixed inset-0 top-16 z-20 bg-black/40 md:hidden" onClick={() => setMobileOpen(false)} />}
+        {mobileOpen && <div aria-hidden className="fixed inset-0 top-16 z-20 bg-black/40 lg:hidden" onClick={() => setMobileOpen(false)} />}
 
         <aside
           id="app-sidebar"
@@ -278,8 +278,8 @@ export function AppShell() {
           className={cn(
             'fixed top-16 bottom-0 left-0 z-20 flex w-64 flex-col border-r bg-surface transition-[transform,width] duration-200',
             mobileOpen ? 'translate-x-0 shadow-xl' : '-translate-x-full',
-            'md:sticky md:top-16 md:h-[calc(100dvh-4rem)] md:translate-x-0 md:shadow-none',
-            collapsed ? 'md:w-18' : 'md:w-64',
+            'lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)] lg:translate-x-0 lg:shadow-none',
+            collapsed ? 'lg:w-18' : 'lg:w-64',
           )}
         >
           <nav aria-label="Main navigation" className="flex-1 overflow-x-hidden overflow-y-auto p-3">
@@ -290,10 +290,10 @@ export function AppShell() {
                 const headingId = `nav-${group.toLowerCase()}`;
                 return (
                   <section key={group} aria-labelledby={headingId}>
-                    <h2 id={headingId} className={cn('mb-1.5 px-3 text-[11px] font-bold tracking-wider text-muted uppercase', collapsed && 'md:sr-only')}>
+                    <h2 id={headingId} className={cn('mb-1.5 px-3 text-[11px] font-bold tracking-wider text-muted uppercase', collapsed && 'lg:sr-only')}>
                       {group}
                     </h2>
-                    {collapsed && <div aria-hidden className="mx-2 mb-2 hidden border-t md:block" />}
+                    {collapsed && <div aria-hidden className="mx-2 mb-2 hidden border-t lg:block" />}
                     <ul className="flex flex-col gap-0.5">
                       {groupItems.map(({ to, label, icon: Icon }) => (
                         <li key={to}>
@@ -306,7 +306,7 @@ export function AppShell() {
                             className={({ isActive }) =>
                               cn(
                                 'group/nav relative flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
-                                collapsed && 'md:justify-center md:px-0',
+                                collapsed && 'lg:justify-center lg:px-0',
                                 isActive ? 'bg-primary font-semibold text-primary-foreground shadow-sm' : 'text-foreground/85 hover:bg-surface-muted hover:text-foreground',
                               )
                             }
@@ -314,9 +314,9 @@ export function AppShell() {
                             {({ isActive }) => (
                               <>
                                 <Icon className={cn('size-4.5 shrink-0 transition-colors', !isActive && 'text-muted group-hover/nav:text-primary')} aria-hidden />
-                                <span className={cn('truncate', collapsed && 'md:sr-only')}>{label}</span>
+                                <span className={cn('truncate', collapsed && 'lg:sr-only')}>{label}</span>
                                 {to === '/callbacks' && waiting > 0 && (
-                                  <span aria-label={`${waiting} waiting`} className={cn('ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-[11px] font-bold text-white dark:text-[#080909] tabular-nums', collapsed && 'md:absolute md:top-0.5 md:right-1')}>
+                                  <span aria-label={`${waiting} waiting`} className={cn('ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-[11px] font-bold text-white dark:text-[#080909] tabular-nums', collapsed && 'lg:absolute lg:top-0.5 lg:right-1')}>
                                     {waiting}
                                   </span>
                                 )}
@@ -333,7 +333,7 @@ export function AppShell() {
           </nav>
           <button
             type="button"
-            className="m-3 hidden min-h-10 items-center justify-center gap-3 rounded-md border text-sm font-medium text-muted hover:bg-surface-muted hover:text-primary md:flex"
+            className="m-3 hidden min-h-10 items-center justify-center gap-3 rounded-md border text-sm font-medium text-muted hover:bg-surface-muted hover:text-primary lg:flex"
             aria-expanded={!collapsed}
             aria-controls="app-sidebar"
             onClick={toggleCollapsed}
@@ -345,8 +345,10 @@ export function AppShell() {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <main id="main" tabIndex={-1} className="flex-1 px-4 py-6 focus:outline-none md:px-8 md:py-8">
-            <BuildStatusBar />
-            <Outlet />
+            <div className="mx-auto w-full max-w-[110rem]">
+              <BuildStatusBar />
+              <Outlet />
+            </div>
           </main>
           <AppFooter />
         </div>
