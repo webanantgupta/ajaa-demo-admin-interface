@@ -12,6 +12,14 @@
   ],
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "https://ajaa-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/media-files/:path*",
+      "destination": "https://ajaa-api.onrender.com/media-files/:path*"
+    },
+    {
       "source": "/admin/((?!assets/|brand/).*)",
       "destination": "/admin/index.html"
     }
