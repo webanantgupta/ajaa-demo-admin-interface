@@ -55,9 +55,9 @@ function activityText(a: LeadActivity): string {
     case 'crm_failed':
       return `CRM delivery failed: ${String(d.error ?? d.status ?? 'unknown error')} — retrying`;
     case 'transfer_sent':
-      return d.duplicate ? 'Sent to ARConnect (it already had this lead)' : 'Sent to ARConnect';
+      return d.duplicate ? 'Sent to Ajaa Realty Solution (it already had this lead)' : 'Sent to Ajaa Realty Solution';
     case 'transfer_failed':
-      return `Transfer to ARConnect failed: ${String(d.error ?? 'unknown error')}`;
+      return `Transfer to Ajaa Realty Solution failed: ${String(d.error ?? 'unknown error')}`;
     default:
       return a.type.replace(/_/g, ' ');
   }
@@ -76,7 +76,7 @@ function TransferCard({ lead }: { lead: LeadDetail }) {
       <CardContent className="flex flex-col gap-3 text-sm">
         <div className="flex flex-wrap items-center gap-2">
           <TransferPill transfer={t} />
-          <span className="text-xs text-muted">{t?.status === 'sent' ? formatDateTime(t.sentAt) : t ? `Last change ${formatDateTime(t.updatedAt)}` : 'Not sent to ARConnect yet.'}</span>
+          <span className="text-xs text-muted">{t?.status === 'sent' ? formatDateTime(t.sentAt) : t ? `Last change ${formatDateTime(t.updatedAt)}` : 'Not sent to Ajaa Realty Solution yet.'}</span>
         </div>
         {t?.error && <p className="text-xs break-words text-danger">{t.error}</p>}
         {canTransfer && t?.status !== 'sent' && lead.status !== 'spam' && (

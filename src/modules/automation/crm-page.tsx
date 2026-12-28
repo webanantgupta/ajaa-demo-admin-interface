@@ -20,7 +20,7 @@ import { useTransferLeads } from './use-transfer-leads';
 
 const DAY_MS = 86_400_000;
 
-/** Automation → CRM transfer: connect ARConnect, see its health, send leads now or every day. */
+/** Automation → CRM transfer: connect Ajaa Realty Solution, see its health, send leads now or every day. */
 export function CrmPage() {
   const qc = useQueryClient();
   // After starting a transfer, keep looking for a while: it may not have begun yet.
@@ -49,7 +49,7 @@ export function CrmPage() {
     <div className="flex flex-col gap-5">
       <PageHeader
         title="CRM transfer"
-        description="Sends website sales leads to ARConnect. Job applications and spam are never sent."
+        description="Sends website sales leads to Ajaa Realty Solution. Job applications and spam are never sent."
         actions={
           c.connected && (
             <Button variant="outline" onClick={() => test.mutate()} disabled={test.isPending}>
@@ -96,10 +96,10 @@ function HealthCard({ c }: { c: CrmConnection }) {
         </div>
         {daysLeft !== null && daysLeft <= 30 && (
           <p role="alert" className="rounded-lg border border-danger/30 bg-danger/5 px-3 py-2 text-danger">
-            {daysLeft <= 0 ? 'The access token has expired.' : `The access token expires in ${daysLeft} day${daysLeft === 1 ? '' : 's'}.`} Create a new one in ARConnect and paste it below.
+            {daysLeft <= 0 ? 'The access token has expired.' : `The access token expires in ${daysLeft} day${daysLeft === 1 ? '' : 's'}.`} Create a new one in Ajaa Realty Solution and paste it below.
           </p>
         )}
-        {!c.hasSecret && <p className="text-xs text-muted">No signing secret is saved. ARConnect refuses unsigned leads if its endpoint has one.</p>}
+        {!c.hasSecret && <p className="text-xs text-muted">No signing secret is saved. Ajaa Realty Solution refuses unsigned leads if its endpoint has one.</p>}
       </CardContent>
     </Card>
   );
@@ -114,7 +114,7 @@ function TransferCard({ c, pending, onTransfer }: { c: CrmConnection; pending: b
     <Card>
       <ConfirmDialog
         open={confirm}
-        title={`Send ${counts.pending} lead${counts.pending === 1 ? '' : 's'} to ARConnect?`}
+        title={`Send ${counts.pending} lead${counts.pending === 1 ? '' : 's'} to Ajaa Realty Solution?`}
         confirmLabel="Transfer"
         onCancel={() => setConfirm(false)}
         onConfirm={() => {
@@ -122,7 +122,7 @@ function TransferCard({ c, pending, onTransfer }: { c: CrmConnection; pending: b
           onTransfer('pending');
         }}
       >
-        They are added to ARConnect as new leads. A lead already there is not added twice.
+        They are added to Ajaa Realty Solution as new leads. A lead already there is not added twice.
       </ConfirmDialog>
       <CardHeader>
         <CardTitle>Transfer</CardTitle>
@@ -225,7 +225,7 @@ function SettingsForm({ c }: { c: CrmView }) {
     <Card>
       <CardHeader>
         <CardTitle>{saved ? 'Settings' : `Connect ${c.name}`}</CardTitle>
-        <CardDescription>Copy the address, access token and signing secret from the incoming-leads endpoint in ARConnect. They are stored encrypted and never shown again.</CardDescription>
+        <CardDescription>Copy the address, access token and signing secret from the incoming-leads endpoint in Ajaa Realty Solution. They are stored encrypted and never shown again.</CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2" autoComplete="off">
@@ -244,10 +244,10 @@ function SettingsForm({ c }: { c: CrmView }) {
           <Field label="Send leads received from" error={err('sendFrom')} hint={saved ? 'Earlier leads are sent only one by one, from Sales → Leads.' : 'Empty: from today. Choose an earlier date to send older leads too.'}>
             <Input type="date" value={f.sendFrom} onChange={(e) => set({ sendFrom: e.target.value })} />
           </Field>
-          <Field label="Project when none was chosen" required error={err('defaultProject')} hint="ARConnect needs a project for every lead.">
+          <Field label="Project when none was chosen" required error={err('defaultProject')} hint="Ajaa Realty Solution needs a project for every lead.">
             <Input required rule={CRM_RULES.text} value={f.defaultProject} onChange={(e) => set({ defaultProject: e.target.value })} />
           </Field>
-          <Field label="Lead source" required error={err('defaultSource')} hint="Use a name from ARConnect’s lead sources. Campaign visits send their own source.">
+          <Field label="Lead source" required error={err('defaultSource')} hint="Use a name from Ajaa Realty Solution’s lead sources. Campaign visits send their own source.">
             <Input required rule={CRM_RULES.text} value={f.defaultSource} onChange={(e) => set({ defaultSource: e.target.value })} />
           </Field>
           <div className="flex flex-wrap items-end gap-x-6 gap-y-3 rounded-lg border p-4 sm:col-span-2">

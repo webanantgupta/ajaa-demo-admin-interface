@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Search } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, Search } from 'lucide-react';
 import {
   Children,
   Fragment,
@@ -20,6 +20,8 @@ interface Option {
   label: string;
   disabled: boolean;
   group?: string;
+  /** `data-parent` on the option: the value of the option it is listed under. */
+  parent?: string;
 }
 
 /** Lists with more options than this get a search box. */
@@ -46,6 +48,7 @@ function collect(children: ReactNode, group?: string): Option[] {
         label,
         disabled: Boolean(props['disabled']),
         ...(group ? { group } : {}),
+        ...(props['data-parent'] ? { parent: String(props['data-parent']) } : {}),
       });
     } else if (child.type === 'optgroup') {
       out.push(...collect(props['children'] as ReactNode, String(props['label'] ?? '')));
@@ -99,7 +102,12 @@ export function Select({
   name,
   ...aria
 }: SelectProps) {
-  const options = useMemo(() => collect(children), [children]);
+  // Options with a parent follow it, and stay folded away until the parent is opened.
+  const options = useMemo(() => {
+    const all = collect(children);
+    return all.filter((o) => !o.parent).flatMap((o) => [o, ...all.filter((c) => c.parent === o.value)]);
+  }, [children]);
+  const [expanded, setExpanded] = useState<string>();
   const current = String(value ?? '');
   const selected = options.find((o) => o.value === current);
   const [open, setOpen] = useState(false);
@@ -112,11 +120,16 @@ export function Select({
   const withSearch = searchable ?? options.length > SEARCH_FROM;
 
   const q = query.trim().toLowerCase();
-  const shown = q ? options.filter((o) => o.label.toLowerCase().includes(q)) : options;
+  const shown = q
+    ? options.filter((o) => o.label.toLowerCase().includes(q))
+    : options.filter((o) => !o.parent || o.parent === expanded);
+  const hasChildren = (value: string) => options.some((o) => o.parent === value);
 
   function show(initialQuery = '') {
     if (disabled) return;
-    const idx = options.findIndex((o) => o.value === current);
+    const open = selected?.parent;
+    setExpanded(open);
+    const idx = options.filter((o) => !o.parent || o.parent === open).findIndex((o) => o.value === current);
     setQuery(initialQuery);
     setActive(initialQuery ? 0 : Math.max(0, idx));
     setOpen(true);
@@ -167,13 +180,23 @@ export function Select({
       Home: () => moveTo(0),
       End: () => moveTo(shown.length - 1),
       Enter: () => choose(shown[active]),
+      ArrowRight: () => {
+        const o = shown[active];
+        if (o && hasChildren(o.value)) setExpanded(o.value);
+      },
+      ArrowLeft: () => {
+        const parent = shown[active]?.parent ?? shown[active]?.value;
+        setExpanded(undefined);
+        setActive(Math.max(0, options.filter((o) => !o.parent).findIndex((o) => o.value === parent)));
+      },
       Escape: () => close(),
     };
     if (e.key === 'Tab') {
       close(false);
       return;
     }
-    const action = keys[e.key];
+    // In the search box the left and right arrows move the cursor.
+    const action = withSearch && ['ArrowLeft', 'ArrowRight'].includes(e.key) ? undefined : keys[e.key];
     if (action) {
       e.preventDefault();
       // Escape must not also close the drawer the select sits in.
@@ -275,7 +298,11 @@ export function Select({
                   aria-disabled={o.disabled || undefined}
                   data-index={i}
                   data-active={i === active}
-                  onPointerMove={() => i !== active && setActive(i)}
+                  aria-expanded={hasChildren(o.value) ? expanded === o.value : undefined}
+                  onPointerMove={() => {
+                    if (i !== active) setActive(i);
+                    if (hasChildren(o.value)) setExpanded(o.value);
+                  }}
                   onClick={() => choose(o)}
                   className={cn(
                     'flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-sm select-none',
@@ -283,10 +310,24 @@ export function Select({
                     isSelected && 'font-semibold text-primary',
                     o.disabled && 'cursor-not-allowed opacity-50',
                     !o.value && !isSelected && 'text-muted',
+                    o.parent && !q && 'pl-7',
                   )}
                 >
                   <span className="min-w-0 flex-1 break-words">{o.label}</span>
                   {isSelected && <Check className="size-4 shrink-0" aria-hidden />}
+                  {!q && hasChildren(o.value) && (
+                    // Opens the list under this option without choosing it (for touch screens).
+                    <span
+                      aria-hidden
+                      className="-my-1.5 -mr-2.5 grid place-items-center px-2.5 py-1.5"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setExpanded(expanded === o.value ? undefined : o.value);
+                      }}
+                    >
+                      <ChevronRight className={cn('size-4 text-muted transition-transform', expanded === o.value && 'rotate-90')} />
+                    </span>
+                  )}
                 </li>
               </Fragment>
             );
