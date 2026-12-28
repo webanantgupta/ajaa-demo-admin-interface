@@ -129,7 +129,7 @@ export function FieldEditor({ field: f, value, onChange, path, errors }: { field
           <Select value={typeof value === 'string' ? value : ''} searchable={options.length > 8} onChange={(e) => onChange(e.target.value === '' ? undefined : e.target.value)}>
             {!required && <option value="">None</option>}
             {options.map((o) => (
-              <option key={o.value} value={o.value}>
+              <option key={o.value} value={o.value} data-parent={'parent' in o ? o.parent : undefined}>
                 {o.label}
               </option>
             ))}

@@ -218,7 +218,7 @@ export type FieldSpec =
   | (FieldBase & { kind: 'text' | 'textarea' | 'url' | 'date'; max?: number })
   | (FieldBase & { kind: 'number'; min?: number; max?: number; step?: number })
   | (FieldBase & { kind: 'boolean' })
-  | (FieldBase & { kind: 'select'; options: { value: string; label: string }[] })
+  | (FieldBase & { kind: 'select'; options: { value: string; label: string; parent?: string }[] })
   | (FieldBase & { kind: 'icon' | 'image' | 'file' | 'cell' | 'blocks' | 'rich' | 'article' })
   | (FieldBase & { kind: 'entryRef'; refType: string })
   | (FieldBase & { kind: 'entryRefs'; refType: string; minItems?: number; maxItems?: number })

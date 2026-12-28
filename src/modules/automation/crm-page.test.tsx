@@ -17,7 +17,7 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/lib/api', async (orig) => ({ ...(await orig<typeof import('@/lib/api')>()), api: apiMock }));
 
 const connection = (o: Record<string, unknown> = {}) => ({
-  name: 'ARConnect CRM', allowedHosts: ['arconnect.co.in'], connected: true, url: 'https://arconnect.co.in/v1/incoming-leads/x', hasSecret: true, tokenExpiresOn: null,
+  name: 'Ajaa Realty Solution CRM', allowedHosts: ['arconnect.co.in'], connected: true, url: 'https://arconnect.co.in/v1/incoming-leads/x', hasSecret: true, tokenExpiresOn: null,
   enabled: true, autoDaily: true, dailyTime: '20:00', nextRunOn: '2027-01-10', sendFrom: '2026-12-01', defaultProject: 'General enquiry', defaultSource: 'Website',
   health: { ok: true, message: 'Connected.', checkedAt: '2026-12-13T10:00:00Z' }, running: false, lastRun: null,
   counts: { pending: 3, older: 0, queued: 0, sent: 5, failed: 1, rejected: 1 }, ...o,
@@ -47,7 +47,7 @@ describe('Automation → CRM transfer', () => {
   beforeEach(() => apiMock.mockReset());
 
   it('connects the CRM with the pasted details', async () => {
-    answer({ '/automation/crm': { name: 'ARConnect CRM', allowedHosts: ['arconnect.co.in'], connected: false } });
+    answer({ '/automation/crm': { name: 'Ajaa Realty Solution CRM', allowedHosts: ['arconnect.co.in'], connected: false } });
     show(<CrmPage />);
     fireEvent.change(await screen.findByLabelText(/Endpoint address/), { target: { value: 'https://arconnect.co.in/v1/incoming-leads/x' } });
     fireEvent.change(screen.getByLabelText(/Access token/), { target: { value: 'token-token-token-1' } });
