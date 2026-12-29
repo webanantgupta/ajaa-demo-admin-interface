@@ -25,7 +25,6 @@ import { LeadsPage } from '@/modules/leads/leads-page';
 import { CrmPage } from '@/modules/automation/crm-page';
 import { CampaignsPage } from '@/modules/campaigns/campaigns-page';
 import { CallbacksPage } from '@/modules/callbacks/callbacks-page';
-import { ChatbotPage } from '@/modules/chatbot/chatbot-page';
 import { UsersPage } from '@/modules/users/users-page';
 import { UserManualPage } from '@/modules/manual/user-manual-page';
 import { useSessionStore } from '@/stores/session-store';
@@ -75,7 +74,6 @@ export const router = createBrowserRouter([
           { path: 'campaigns', element: <RequirePermission permission="campaigns.read"><CampaignsPage /></RequirePermission> },
           { path: 'leads/:id', element: <RequirePermission permission="leads.read"><LeadDetailPage /></RequirePermission> },
           { path: 'callbacks', element: <RequirePermission permission="callbacks.read"><CallbacksPage /></RequirePermission> },
-          { path: 'chatbot', element: <RequirePermission permission="chatbot.manage"><ChatbotPage /></RequirePermission> },
           { path: 'content', element: <RequirePermission permission="content.read"><ContentOverviewPage /></RequirePermission> },
           { path: 'content/:type', element: <RequirePermission permission="content.read"><EntryListPage /></RequirePermission> },
           { path: 'content/:type/:id', element: <RequirePermission permission="content.read"><EntryEditorPage /></RequirePermission> },
