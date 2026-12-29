@@ -35,6 +35,7 @@ const SOURCES: Record<string, string> = {
   'property-enquiry': 'Property: Enquire button',
   'property-page': 'Property page form',
   'contact-page': 'Contact page',
+  consultation: 'Consultation booking',
   chatbot: 'Website chatbot',
 };
 export const sourceLabel = (s: string) => SOURCES[s] ?? s.replace(/[_-]/g, ' ');
