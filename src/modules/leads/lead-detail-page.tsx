@@ -38,8 +38,10 @@ function activityText(a: LeadActivity): string {
   switch (a.type) {
     case 'created':
       return `Enquiry received (${sourceLabel(String(d.source ?? ''))})`;
-    case 'resubmitted':
-      return `Enquired again: ${topicLabel(String(d.topic ?? ''))}${d.message ? ` — “${String(d.message).slice(0, 140)}”` : ''}`;
+    case 'resubmitted': {
+      const details = [d.name, d.projectName, d.requirement].filter(Boolean).join(' · ');
+      return `Enquired again: ${topicLabel(String(d.topic ?? ''))}${details ? ` · ${details}` : ''}${d.message ? ` — “${String(d.message)}”` : ''}`;
+    }
     case 'status_changed':
       return `Status: ${statusInfo(d.from as LeadStatus).label} → ${statusInfo(d.to as LeadStatus).label}`;
     case 'owner_changed':

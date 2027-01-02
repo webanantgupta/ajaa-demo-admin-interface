@@ -78,7 +78,7 @@ export const MANUAL: ManualSection[] = [
     title: 'Cities, localities, developers and amenities',
     summary: 'These lists fill the choices on a property and the filters on the website. Add a locality to its city first, then choose it on the property.',
     path: '/content/locality',
-    tips: ['Something a live property uses cannot be taken offline. Change the property first.', 'The photo credits of the city photos are required by their licences. Remove a credit only when you replace the photo.'],
+    tips: ['Something a live property uses cannot be taken offline. Change the property first.', 'Each amenity has an icon, shown on the property page. Leave it on Automatic to let the website choose one from the name.', 'The photo credits of the city photos are required by their licences. Remove a credit only when you replace the photo.'],
   },
   {
     id: 'filters',
@@ -115,7 +115,7 @@ export const MANUAL: ManualSection[] = [
     summary: 'Site settings hold the contact details used by every call button, WhatsApp link, the footer and the Contact page.',
     path: '/content/site_settings',
     sitePath: '/contact',
-    tips: ['Check the WhatsApp number twice: it needs the country code, without + or spaces.'],
+    tips: ['Check the WhatsApp number twice: it needs the country code, without + or spaces.', 'More than one number or office? Use Add phone number and Add office address. The call buttons keep using the main number.', 'To get website enquiries by email, fill in “Send enquiries to this email” and publish. That address is never shown on the website.'],
   },
   {
     id: 'media',

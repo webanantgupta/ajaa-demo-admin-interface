@@ -10,7 +10,8 @@ import { api } from '@/lib/api';
 import type { EntryList, FieldSpec, ImageValue } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { MediaPicker } from '../media/media-picker';
-import { emptyObject, humanize, ICONS } from './options';
+import { IconPicker } from './icon-picker';
+import { emptyObject } from './options';
 
 export type Errors = Record<string, string>;
 type Obj = Record<string, unknown>;
@@ -121,9 +122,14 @@ export function FieldEditor({ field: f, value, onChange, path, errors }: { field
           {f.label}
         </label>
       );
-    case 'select':
-    case 'icon': {
-      const options = f.kind === 'select' ? f.options : ICONS.map((v) => ({ value: v, label: humanize(v) }));
+    case 'icon':
+      return (
+        <Field {...common}>
+          <IconPicker label={f.label} value={typeof value === 'string' ? value : undefined} optional={!required} onChange={onChange} />
+        </Field>
+      );
+    case 'select': {
+      const options = f.options;
       return (
         <Field {...common}>
           <Select value={typeof value === 'string' ? value : ''} searchable={options.length > 8} onChange={(e) => onChange(e.target.value === '' ? undefined : e.target.value)}>

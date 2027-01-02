@@ -1,15 +1,5 @@
 import type { FieldSpec } from '@/lib/types';
 
-/** Same list as the API's (backend/src/modules/cms/fields.ts) and the website's (Icons.jsx); the API validates every value again. */
-export const ICONS = [
-  'home', 'building', 'plot', 'store', 'bed', 'area', 'key', 'pin', 'map',
-  'chart', 'shield', 'doc', 'bank', 'tag', 'users', 'award', 'check', 'spark', 'heart',
-  'phone', 'mail', 'clock', 'search',
-] as const;
-
-/** "checkCircle" → "Check circle" */
-export const humanize = (s: string) => s.replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ').replace(/^./, (c) => c.toUpperCase()).replace(/ (\w)/g, (_m, c: string) => ` ${c.toLowerCase()}`);
-
 /** Empty value for a new list item (mirrors the API's emptyValue). */
 export function emptyValue(f: FieldSpec): unknown {
   if (f.required === false && f.kind !== 'list' && f.kind !== 'stringList' && f.kind !== 'entryRefs') return undefined;
